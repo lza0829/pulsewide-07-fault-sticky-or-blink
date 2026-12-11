@@ -1,0 +1,11 @@
+# API 镜像构建上下文（Dockerfile.api 只 COPY 指定目录）
+.git
+**/__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+data/runs/*
+!data/runs/.gitkeep
+/tmp/
+*.vcd
+*.vvp

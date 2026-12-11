@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from harness import suite
@@ -28,6 +28,8 @@ def ui_only(payload: dict) -> dict:
         out["table"] = payload["table"]
     if payload.get("report"):
         out["report"] = payload["report"]
+    if payload.get("detail") is not None:
+        out["detail"] = payload["detail"]
     if "ok" in payload:
         out["ok"] = bool(payload["ok"])
     return out
@@ -63,6 +65,25 @@ def api_duty():
 @app.get("/api/edges")
 def api_edges():
     return ui_only(suite.edges_view())
+
+
+@app.get("/api/fault")
+def api_fault_get():
+    """故障灯窗：当前保持口径与最近一次四段时序/对调/隔离报告。"""
+    return ui_only(suite.fault_status_view())
+
+
+@app.post("/api/fault")
+async def api_fault_post(request: Request):
+    """复现故障时序。body {"mode":"keep|pulse|both"}；缺省按已持久化口径。"""
+    mode: str | None = None
+    try:
+        body = await request.json()
+        if isinstance(body, dict):
+            mode = body.get("mode")
+    except Exception:
+        mode = None
+    return ui_only(suite.run_fault_view(mode))
 
 
 @app.post("/api/dead")

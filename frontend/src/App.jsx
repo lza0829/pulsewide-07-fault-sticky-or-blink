@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
+import FaultPage from "./FaultPage.jsx";
 
 async function api(path, opts) {
   const res = await fetch(path, {
@@ -20,6 +21,7 @@ const NAV = [
   ["/dead", "死区空隙"],
   ["/mid", "中途改册"],
   ["/neighbor", "双路旁听"],
+  ["/fault", "故障灯窗"],
   ["/batch", "合装名册"],
   ["/wave", "波形巡检"],
   ["/synth", "综合晒单"],
@@ -146,6 +148,7 @@ export default function App() {
             <Route path="/dead" element={<Page title="死区空隙" path="/api/dead" method="POST" runLabel="跑死区" />} />
             <Route path="/mid" element={<Page title="中途改册" path="/api/mid" method="POST" runLabel="跑改册" />} />
             <Route path="/neighbor" element={<Page title="双路旁听" path="/api/neighbor" method="POST" runLabel="跑旁听" />} />
+            <Route path="/fault" element={<FaultPage />} />
             <Route path="/batch" element={<Page title="合装名册" path="/api/batch" method="POST" runLabel="跑合装" />} />
             <Route path="/wave" element={<Page title="波形巡检" path="/api/wave" method="POST" runLabel="跑波形" />} />
             <Route path="/synth" element={<Page title="综合晒单" path="/api/synth" method="POST" runLabel="跑综合" />} />

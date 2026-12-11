@@ -1,0 +1,11 @@
+# 依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 仿真/综合运行产物（保留 data/runs/.gitkeep；证据日志由验收脚本重新生成）
+data/runs/*
+!data/runs/.gitkeep

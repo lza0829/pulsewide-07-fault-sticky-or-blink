@@ -1,6 +1,9 @@
 `include "pwm_params.vh"
 // 合装顶层：周期 + 占空 + 死区 + 边沿 + 四只空钩
-module pwm_top (
+// FAULT_HOLD：故障提示保持口径，1=挂住不灭（默认，与原粘灯行为一致），0=只露当拍
+module pwm_top #(
+    parameter integer FAULT_HOLD = 1
+) (
     input  wire       clk,
     input  wire       rst_n,
     input  wire       enable,
@@ -57,7 +60,7 @@ module pwm_top (
         .clk(clk), .rst_n(rst_n), .sample(pwm_p), .rise_count(rise_count)
     );
 
-    fault_sticky u_fault (
+    fault_sticky #(.FAULT_HOLD(FAULT_HOLD)) u_fault (
         .clk(clk), .rst_n(rst_n), .fault_pulse(fault_pulse),
         .clear(clear_fault), .sticky(sticky)
     );
